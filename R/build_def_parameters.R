@@ -9,14 +9,12 @@
 # pCROB <- pCROB[,2:(dim(pCROB)[2])]
 # speciesNam <- names(pCROB)
 # nparsAll <- length(speciesNam)
-# rownames(pCROB) <- pCROBASnames
 # 
 # ###new parameters from ritika's calibration for the boreal species
 # pCROBAS_Ritika_new <- data.table(read_excel("data/PREBAS_parameters.xlsx", sheet = "pCROBAS_Ritika"))
 # pCROBAS_Ritika <- pCROB
 # pCROBAS_Ritika[,1:3] <- pCROBAS_Ritika_new[,2:4]
 # 
-# rownames(pCROB) <- pCROBAS_Ritika_new$pNames
 # 
 # #####default clearcut parameters
 # pars_clcut <- data.table(read_excel("data/PREBAS_parameters.xlsx", sheet = "pClearcut"))
@@ -62,6 +60,14 @@
 # pCROBAS_Ritika = as.matrix(pCROBAS_Ritika)
 # parsAWEN = as.matrix(parsAWEN)
 # pHcM = as.matrix(pHcM)
+# 
+# ####THE PARAMETER NAMES, ATTACHED WHERE THEY SURVIVE.
+# ####rownames() on a data.table does not stick, so this has to come AFTER
+# ####as.matrix() and not before it. Until it did, pCROB shipped with no
+# ####rownames at all - which is why SiteType() failed on pCROB['aHdom',]
+# ####and why every caller had to carry its own copy of the 54 names.
+# rownames(pCROB) <- pCROBASnames
+# rownames(pCROBAS_Ritika) <- pCROBASnames
 # 
 # ##parameters for Hc model from catalonia
 # catalanHcMod <- read.table("data/hc_calc_catalonia.txt", header = TRUE, sep = "\t", stringsAsFactors = FALSE)
