@@ -148,7 +148,7 @@ InitMultiSite <- function(nYearsMS,
                           ingrowthInterval = 25
     ){  
   
-  if(nrow(pCROBAS)!=54) stop("check that pCROBAS has 54 parameters, see pCROB to compare")
+  if(nrow(pCROBAS)!=nrow(pCROB)) stop("check that pCROBAS has ", nrow(pCROB), " parameters, see pCROB to compare")
   if(!CO2model %in% 1:2) stop(paste0("set CO2model 1 or 2"))
   
   if(all(is.na(pPRELES))){
