@@ -541,7 +541,8 @@ do ij = 1 , nLayers     !loop Species
   keff = par_k
   else
     !Surface area of the crown
-    sar_ell= 4. * pi *  (((((Lc/2)**ppow)*((Cw/2.)**ppow)+((Lc/2.)**ppow)*((Cw/2.)**ppow)+((Cw/2.)**ppow)*((Cw/2.)**ppow))/3.)**(1./ppow))!surface area per tree
+    sar_ell= 4. * pi *  (((((Lc/2)**ppow)*((Cw/2.)**ppow)+((Lc/2.)**ppow)*((Cw/2.)**ppow)+ & 
+	((Cw/2.)**ppow)*((Cw/2.)**ppow))/3.)**(1./ppow))!surface area per tree
     sar_con = pi * ((0.8*(Cw/2.))**2.) * (1. + sqrt(1. + 1. / (((0.8*(Cw/2.)) / Lc)**2.))) !surface area per tree
     !Ellipsoid for pine and birch, cone for spruce
     if(par_sarShp==1.) then
