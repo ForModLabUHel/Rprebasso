@@ -1380,8 +1380,8 @@ check_prebas_inputs <- function(
   if (!all(dim(pPRELES)[2] == nSp))
     err("pPRELES second dim must be nSp")
   
-  if (!all(dim(pCROBAS) == c(54, nSp)))
-    err("pCROBAS must be (54,nSp)")
+  if (!all(dim(pCROBAS) == c(nrow(pCROB), nSp)))
+    err("check parameters pCROBAS (dimensions)")
   
   if (!all(dim(initVar)[2] == nLayers))
     err("initVar must have nLayers columns")
@@ -1530,7 +1530,7 @@ check_prebas_strict <- function(args) {
     check_dim(weatherPRELES, c(nYears, 365, 5), "weatherPRELES")
     
     check_dim(pPRELES, c(60, nSp), "pPRELES")
-    check_dim(pCROBAS, c(54, nSp), "pCROBAS")
+    check_dim(pCROBAS, c(nrow(pCROB), nSp), "pCROBAS")
     check_dim(pAWEN, c(12, nSp), "pAWEN")
     
     check_dim(initVar, c(7, nLayers), "initVar")
