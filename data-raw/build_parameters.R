@@ -15,6 +15,12 @@
 
 suppressPackageStartupMessages({library(data.table); library(readxl)})
 
+# The two packages run the same script. Rprebasso builds its own parameters
+# only; Rprebasso2, which is to hold both models, builds those of both and
+# names the second set with a trailing 2. This flag is the only line that
+# differs between the two copies.
+WITH_V2 <- FALSE
+
 XL  <- "data/PREBAS_parameters.xlsx"
 OUT <- Sys.getenv("PARAMS_OUT", "data/parameters.rda")
 CHECK <- "--check" %in% commandArgs(trailingOnly = TRUE)
@@ -66,6 +72,8 @@ catalanHcMod <- read.table("data/hc_calc_catalonia.txt", header = TRUE,
 
 ## --------------------------------------------------------------- Rprebasso2
 
+if (WITH_V2) {
+
 pCROB2 <- sheet("pCROBAS2")
 pCROB2names <- pCROB2$pNames
 pCROB2 <- as.matrix(pCROB2[, 2:ncol(pCROB2)])
@@ -105,14 +113,17 @@ pHcM2        <- pHcM[, 1:nSp2]
 inAclct_def2 <- inAclct_def[1:nSp2]
 inDclct_def2 <- inDclct_def[1:nSp2]
 
+}
+
 OBJS <- c("pCROB", "pCROBAS_Ritika", "speciesNam", "nparsAll",
           "inDclct_def", "inAclct_def", "pPeattp_def",
           "pPREL", "pPRELES_tab", "pLUEtrees", "pLUEgv",
-          "parsAWEN", "pHcM", "catalanHcMod",
-          "pCROB2", "pCROBAS_Ritika2", "speciesNam2", "nparsAll2",
-          "inDclct_def2", "inAclct_def2",
-          "pPREL2", "pLUEtrees2", "pLUEgv2",
-          "parsAWEN2", "pHcM2")
+          "parsAWEN", "pHcM", "catalanHcMod")
+if (WITH_V2) OBJS <- c(OBJS,
+         c("pCROB2", "pCROBAS_Ritika2", "speciesNam2", "nparsAll2",
+           "inDclct_def2", "inAclct_def2",
+           "pPREL2", "pLUEtrees2", "pLUEgv2",
+           "parsAWEN2", "pHcM2"))
 
 if (CHECK) {
   # compare what we just built against what the installed packages hold
