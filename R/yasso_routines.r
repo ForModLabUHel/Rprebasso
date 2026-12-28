@@ -504,7 +504,7 @@ yassoPREBASinOldversion <- function(prebOut,initSoilC,pYASSO = pYAS, litterSize 
   ##### litterSize dimensions of litterfall matrix (nrow=3(stem,branch,fineLit), ncol=nSp) 
   nSites <- prebOut$nSites
   nYears <- dim(prebOut$multiOut)[2]
-  nLayers <- dim(prebOut$multiOut)[3]
+  nLayers <- dim(prebOut$multiOut)[4]
   litter <- array(NA,dim=c(nSites, nYears, nLayers, 3))
   litter[,,,1] <- prebOut$multiOut[,,26,,1] + prebOut$multiOut[,,27,,1]
   litter[,,,2] <- prebOut$multiOut[,,28,,1]
