@@ -855,6 +855,8 @@ IMPLICIT NONE
   REAL (kind=8),INTENT(IN) :: weatherYasso(nClimID, nYears, 3)
   REAL (kind=8),INTENT(IN) :: species(nSites, nLayers),litterSize(3,nSp)
   REAL (kind=8),INTENT(IN) :: pAWEN(12, nSp), pYasso(35)
+  !!! the (3) below is the litter type: 1 is stemLitter, 2 = branch litter,
+  !!! 3 = fine litter. NOT the order of litter above, but the order of litterSize
   real (kind=8),INTENT(inout) :: soilC(nSites,(nYears+1),5,3,nLayers)
   integer,INTENT(IN) :: climIDs(nSites)
   INTEGER :: year, site, layer, spec
@@ -925,10 +927,12 @@ IMPLICIT NONE
     ! run yasso for some years with litterfal inputs from prebas.
 
   integer, intent(in) ::  nLayers, nSites, nSp,nClimID
-  REAL (kind=8),INTENT(IN) :: litter(nSites, nLayers, 3) !!!fourth dimension (3) 1 is fine litter, 2 = branch litter, 3=stemLitter
+  REAL (kind=8),INTENT(IN) :: litter(nSites, nLayers, 3) !!!third dimension (3) 1 is fine litter, 2 = branch litter, 3=stemLitter
   REAL (kind=8),INTENT(IN) :: weatherYasso(nClimID, 3)
   REAL (kind=8),INTENT(IN) :: species(nSites, nLayers),litterSize(3,nSp)
   REAL (kind=8),INTENT(IN) :: pAWEN(12, nSp), pYasso(35)
+  !!! the (3) below is the litter type: 1 is stemLitter, 2 = branch litter,
+  !!! 3 = fine litter. NOT the order of litter above, but the order of litterSize
   real (kind=8),INTENT(inout) :: soilC(nSites,5,3,nLayers)
   integer,INTENT(IN) :: climIDs(nSites)
   INTEGER :: year, site, layer, spec
@@ -1630,6 +1634,8 @@ IMPLICIT NONE
   REAL (kind=8),INTENT(inout) :: weatherYasso(nClimID, nMonths, 3)
   REAL (kind=8),INTENT(inout) :: species(nSites, nLayers),litterSize(3,nSp)
   REAL (kind=8),INTENT(inout) :: pAWEN(12, nSp), pYasso(35)
+  !!! the (3) below is the litter type: 1 is stemLitter, 2 = branch litter,
+  !!! 3 = fine litter. NOT the order of litter above, but the order of litterSize
   real (kind=8),INTENT(inout) :: soilC(nSites,(nMonths+1),5,3,nLayers)
   integer,INTENT(inout) :: climIDs(nSites)
   INTEGER :: month, site, layer, spec

@@ -498,7 +498,10 @@ sCststPrebasOut <- function(x){
 yassoPREBASinOldversion <- function(prebOut,initSoilC,pYASSO = pYAS, litterSize = NA, pAWEN=parsAWEN){
   ###litter is array with dimensions:(nSites, nYears, nLayers, 3) !!!fourth dimension (3) 1 is fine litter, 2 = branch litter, 3=stemLitter
   ####species is a matrix dims= nSites,nLayers
-  #### initSoilC is array dim=nSites,5,3,nLayers;;!!! third dimension (3) 1 is fine litter, 2 = branch litter, 3=stemLitter
+  #### initSoilC is array dim=nSites,5,3,nLayers;;!!! third dimension (3) 1 is stemLitter, 2 = branch litter, 3=fine litter
+  #### !!! THE soilC POOLS ARE NOT IN THE SAME ORDER AS litter ABOVE. runYasso and
+  #### StstYasso in A_routines.f90 send stems to soilC(,,1,), branches to soilC(,,2,)
+  #### and foliage to soilC(,,3,), which is the order of litterSize below, not of litter
   #### weatherYasso dims=nClimID, nYears, 3; dim 3 are weather inputs Tmean precip Tampl
   ###### climIDs vector of climIDs(nSites)
   ##### litterSize dimensions of litterfall matrix (nrow=3(stem,branch,fineLit), ncol=nSp) 
@@ -897,7 +900,10 @@ yassoPREBASin <- function(prebOut,initSoilC,pYASSO = pYAS,
                           litterSize = NA, pAWEN=parsAWEN,runGV=1){
   ###litter is array with dimensions:(nSites, nYears, nLayers, 3) !!!fourth dimension (3) 1 is fine litter, 2 = branch litter, 3=stemLitter
   ####species is a matrix dims= nSites,nLayers
-  #### initSoilC is array dim=nSites,5,3,nLayers;;!!! third dimension (3) 1 is fine litter, 2 = branch litter, 3=stemLitter
+  #### initSoilC is array dim=nSites,5,3,nLayers;;!!! third dimension (3) 1 is stemLitter, 2 = branch litter, 3=fine litter
+  #### !!! THE soilC POOLS ARE NOT IN THE SAME ORDER AS litter ABOVE. runYasso and
+  #### StstYasso in A_routines.f90 send stems to soilC(,,1,), branches to soilC(,,2,)
+  #### and foliage to soilC(,,3,), which is the order of litterSize below, not of litter
   #### weatherYasso dims=nClimID, nYears, 3; dim 3 are weather inputs Tmean precip Tampl
   ###### climIDs vector of climIDs(nSites)
   ##### litterSize dimensions of litterfall matrix (nrow=3(stem,branch,fineLit), ncol=nSp) 
