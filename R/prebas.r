@@ -224,7 +224,7 @@ prebas <- function(nYears,
                    pPeattp = NA,
                    peatType = 1, # vary between 1 and 2, is a vector of nSites length
                    soilmodel = 1,
-                   REWmodel = 2
+                   REWmodel = 1
               ){
   
   if(nrow(pCROBAS)!=nrow(pCROB)) stop("check that pCROBAS has ", nrow(pCROB), " parameters, see pCROB to compare")
