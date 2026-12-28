@@ -1,3 +1,7 @@
+# class(x) == "name" returns one value per class, so it breaks under an if()
+# the moment an object carries more than one - which Rprebasso2's outputs do,
+# being c("multiPrebas2","multiPrebas"). inherits() always returns one value
+# and behaves identically here, where there is a single class.
 ###
 #' calBioIndices function 
 #' @Description 
@@ -11,7 +15,7 @@
 #' @examples
 calBioIndices <- function(modOut){
   ### test if is is a multiSite version or a single site version
-  if(class(modOut) %in% c("multiPrebas","regionPrebas")){
+  if(inherits(modOut,"multiPrebas") | inherits(modOut,"regionPrebas")){
     ##calculate inputs to the indices
     Vpine = apply(modOut$multiOut,1:2,calVspec,speciesID=1)
     Vspruce = apply(modOut$multiOut,1:2,calVspec,speciesID=2)
@@ -41,7 +45,7 @@ calBioIndices <- function(modOut){
     HSIfsRun <- matrix(mapply(HSIfs,Vspruce,Pspruce,Vdec),modOut$nSites,modOut$nYears)
     #resource availability is not still implemented
     
-  }else if(class(modOut) == "prebas"){
+  }else if(inherits(modOut,"prebas")){
     ##calculate inputs to the indices
     Vpine = apply(PREBASout$output,1,calVspec,speciesID=1)
     Vspruce = apply(PREBASout$output,1,calVspec,speciesID=2)

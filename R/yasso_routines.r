@@ -1,3 +1,7 @@
+# class(x) == "name" returns one value per class, so it breaks under an if()
+# the moment an object carries more than one - which Rprebasso2's outputs do,
+# being c("multiPrebas2","multiPrebas"). inherits() always returns one value
+# and behaves identically here, where there is a single class.
 library(Matrix)
 
 
@@ -627,7 +631,7 @@ stXX_GV <- function(prebOut, GVrun,pYASSO = pYAS, litterSize = NA, pAWEN=parsAWE
   if(all(is.na(litterSize))) litterSize=prebOut$litterSize
   
   ##for single site run  
-  if(class(prebOut)=="prebas"){
+  if(inherits(prebOut,"prebas")){
     
     Tmean <- mean(prebOut$weatherYasso[,1])
     Pre <- mean(prebOut$weatherYasso[,2])
@@ -909,7 +913,7 @@ yassoPREBASin <- function(prebOut,initSoilC,pYASSO = pYAS,
   ##### litterSize dimensions of litterfall matrix (nrow=3(stem,branch,fineLit), ncol=nSp) 
   
   ##for single site run  
-  if(class(prebOut)=="prebas"){
+  if(inherits(prebOut,"prebas")){
     
     # nSites <- prebOut$nSites
     nYears <- prebOut$nYears

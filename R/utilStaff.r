@@ -1,3 +1,7 @@
+# class(x) == "name" returns one value per class, so it breaks under an if()
+# the moment an object carries more than one - which Rprebasso2's outputs do,
+# being c("multiPrebas2","multiPrebas"). inherits() always returns one value
+# and behaves identically here, where there is a single class.
 ###function to select subset sites in a initPrebas object.
 ###useful to test the model locally . you can select few sites and reinitilize the model just for those sites to get lighter computational load
 #' Title
@@ -331,7 +335,7 @@ varNames  <- c('siteID','gammaC','sitetype','species','ETS' ,'P0','age', 'DeadWo
 #'
 #' @examples
   monthlyFluxes <- function(modOut,weatherOption=1){
-    if(class(modOut)!="prebas"){
+    if(!inherits(modOut,"prebas")){
       cueGV <- 0.5 ###carbon use efficiency (NPP/GPP) of ground vegetation
       nYears <- dim(modOut$multiOut)[2]
       nMonths <- nYears * 12
@@ -680,7 +684,7 @@ varNames  <- c('siteID','gammaC','sitetype','species','ETS' ,'P0','age', 'DeadWo
 #' @examples
   baWmean <- function(modOut,varX){
     ###calculates basal area weighted mean for single site runs
-    if(class(modOut)=="prebas"){
+    if(inherits(modOut,"prebas")){
       weightXs <- as.matrix(apply(modOut$output[,13,,1],1,FUN=function(vec)vec/sum(vec,na.rm=T)))
       weightXs <- t(weightXs)
       weightXs[which(is.na(weightXs))] <- 0.
@@ -946,7 +950,7 @@ varNames  <- c('siteID','gammaC','sitetype','species','ETS' ,'P0','age', 'DeadWo
   ###modOut is a PREBAS run (muöltisite or region) it needs to be adapted to single site runs
   ####GPP and NPP are calculated based on fAPAR and biomass ratios respectively
   GVmodByVegType <- function(modOut){
-    if(class(modOut)!="prebas"){
+    if(!inherits(modOut,"prebas")){
       
       nYears <- modOut$maxYears
       fAPAR <- modOut$fAPAR
