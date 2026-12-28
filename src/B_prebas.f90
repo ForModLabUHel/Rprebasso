@@ -676,7 +676,13 @@ if(isnan(fAPARgvX)) fAPARgvX = 0.
     LUElayers(1:nLayers) = LUEtrees(int(STAND_all(4,:)))
   LUElayers(1 + nLayers) = LUEgv !!fill for GV
   LUEsite = sum(fAPARlayers * LUElayers)/fAPARsite
-  pars(5) = LUEsite
+  ! ELEVEN, NOT FIVE. beta - the light use efficiency - was pars(5) in the
+  ! thirty-parameter vector. The peat added six parameters at 5:10, so beta is
+  ! GPP_par(1) = pars(11) now; pars(5) is topdepth. Written to 5, the site LUE
+  ! landed on the peat top depth, turning 50 mm into about 0.75, and beta kept
+  ! its per-species value untouched - which is why layerPRELES = 1 changed
+  ! nothing on mineral soil, where topdepth is not read.
+  pars(11) = LUEsite
     call preles_f_crobas(365,weatherPRELES(year,:,:),DOY,fAPARprel,prelesOut, pars, &
 		dailyPRELES((1+((year-1)*365)):(365*year),1), &  !daily GPP
 		dailyPRELES((1+((year-1)*365)):(365*year),2), &  !daily ET

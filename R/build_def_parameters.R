@@ -47,7 +47,7 @@
 # #                pPRELESeugl[5],pPRELESpiabDE[5],pPRELES.Df.DBF[5],pPRELESfasy[5],
 # #                rep(pPRELES_tab$Catalonia[5],10))
 # names(pLUEtrees) <- colnames(pCROB)
-# pLUEgv <- pPREL[5]
+# pLUEgv <- as.numeric(pPREL[11,1])  # 11 is beta; 5 is topdepth, and a single bracket reads the matrix linearly
 # 
 # ####read parsAWEN
 # parsAWEN <- data.table(read_excel("data/PREBAS_parameters.xlsx", sheet = "pAWEN"))
