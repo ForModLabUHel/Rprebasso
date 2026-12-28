@@ -234,16 +234,14 @@ InitMultiSite <- function(nYearsMS,
   
   nClimID <- length(unique(climIDs))
   if(!all((1:nClimID) %in% climIDs) | length(climIDs) != nSites) warning("check consistency between weather inputs and climIDs")
-  if(nClimID == 1){
-    nClimID = 2
-    climIDs[1] <- 2
-    siteInfo[1,2] <- 2
-    PAR = matrix(PAR,2,length(PAR),byrow = T)
-    TAir = matrix(TAir,2,length(TAir),byrow = T)
-    VPD = matrix(VPD,2,length(VPD),byrow = T)
-    Precip = matrix(Precip,2,length(Precip),byrow = T)
-    CO2 <- matrix(CO2,2,length(CO2),byrow = T)
-  }
+  # A SINGLE CLIMATE USED TO BE DUPLICATED HERE: nClimID was set to 2, the
+  # weather copied into two rows and the site moved to climate 2 - which left
+  # climate 1 with no sites at all, so the loops below took max() of an empty
+  # set, got -Inf, and died on 1:(365 * -Inf). The duplication was there to
+  # stop a one-row matrix collapsing to a vector when indexed; drop = FALSE
+  # says that directly and costs nothing.
+  PAR <- as.matrix(PAR); TAir <- as.matrix(TAir); VPD <- as.matrix(VPD)
+  Precip <- as.matrix(Precip); CO2 <- as.matrix(CO2)
   
   maxYears <- max(nYearsMS)
   maxNlayers <- max(nLayers)
