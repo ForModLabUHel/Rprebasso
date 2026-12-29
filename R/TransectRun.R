@@ -116,7 +116,7 @@
 #' 
 
 
-TransectRun <- function(SiteType = NA, initVar = NA, species = NA, nYears = 100, pCROBAS = pCROB,
+TransectRun <- function(siteInfo=NULL, SiteType = NULL, initVar = NA, species = NA, nYears = 100, pCROBAS = pCROB,
                         pPRELES= NA,AgeEffect = F, defaultThin = 1,multiThin = NA, multiNthin = NA, ClCut = 1, energyCut = 0,
                         GVrun=1,
                         pHcMod = pHcM,
@@ -201,14 +201,15 @@ TransectRun <- function(SiteType = NA, initVar = NA, species = NA, nYears = 100,
   if(!modVersion %in% c("multiSite","region")) stop("modVersion must be region or multiSite")
   
   nSites <- 7
-  siteInfo <- matrix(c(NA, NA, NA, 160, 0, 0, 20, 3, 3, 413, 0.45, 0.118,3,1,30,2000,22,250,-999), nSites, 19, byrow = T)
-  if (all(is.na(SiteType))) {
-    SiteType <- 3
+  if(is.null(siteInfo)){
+    siteInfo <- matrix(c(NA, NA, 3, 160, 0, 0, 20, 3, 3, 413, 0.45, 0.118,3,1,30,2000,22,250,-999), nSites, 19, byrow = T)
     warning("siteType 3 was assigned to all sites since SiteType was not provided")
   }
-  siteInfo[, 3] <- SiteType
+  if(!(is.null(SiteType))){
+    siteInfo[, 3] <- SiteType
+  }
   siteInfo[, 2] <- siteInfo[, 1] <- 1:nSites
-  
+
   if (all(is.na(species)) & all(is.na(initVar))) {
     species <- "Pine"
     warning("Species was assigned to 'Pine' since species was not provided")
