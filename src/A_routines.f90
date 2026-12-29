@@ -1032,7 +1032,7 @@ subroutine tapioThin(forType,siteType,ETSmean,Hdom,tapioPars,baThin,BAthdPer, BA
     real (kind=8) :: p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15,p16
     real (kind=8) :: BAthdPer, BAlimPer ! 1 for the upper limit, 0 for the lower limit
 
- pX = tapioPars(int(siteType), int(ForType),:,:)
+ pX = tapioPars(int(min(siteType,5.)), int(ForType),:,:)
  if(ETSmean > pX(1,1)) then !if we are in South Finland
   HthinStart =  pX(1,3)
   HthinLim =  pX(1,4)
@@ -1127,7 +1127,7 @@ subroutine tapioClearcut(species, siteType, ETSmean, dbh, age, ccTapio, ccPer, c
     real (kind=8) :: dbhLim, dbhLimL, dbhLimU, ageLim
     real (kind=8) :: ccPer ! 0 = clearcut is done as soon as the first dbh limit is reached, 1 = clearcut is done at the upper dbh limit
   
-pX = ccTapio(int(siteType), int(species),:,:)
+pX = ccTapio(int(min(siteType,5.)), int(species),:,:)
  if(ETSmean > pX(1,1)) then !if we are in South Finland
   dbhLimL = pX(1,3)
   dbhLimU = pX(1,4)
@@ -1175,7 +1175,7 @@ subroutine tapioFirstThin(species, siteType, ETSmean, ftTapio, hPer, densPer, ea
 
 !open(1, file="tapioFTlog.txt")
   
-pX = ftTapio(int(siteType), int(species),:,:)
+pX = ftTapio(int(min(siteType,5.)), int(species),:,:)
  if(ETSmean > pX(1,1)) then !if we are in South or Central Finland
   densThd = pX(1,2)
   hLimL = pX(1,3)
@@ -1233,7 +1233,7 @@ subroutine tapioTend(species, siteType, ETSmean, tTapio, hPer, densPer, output,n
     real (kind=8) :: hPer, densPer, densityMin ! hPer=0 first thinning is done as soon as the first height limit is reached, hPer=1 clearcut is done at the upper height limit
 ! densPer for adjusting the thinning result the same way
   
-pX = tTapio(int(siteType), int(species),:,:)
+pX = tTapio(int(min(siteType,5.)), int(species),:,:)
  if(ETSmean > pX(1,1)) then !if we are in South or Central Finland
   densThd = pX(1,2)
   hLimL = pX(1,3)
@@ -1288,7 +1288,7 @@ subroutine chooseThin(species, siteType, ETSmean, density, Hdom, tTapio, ftTapio
 !open(1, file = "chooseThinLog.txt")
 
 ! parameters for first thinning
-pX1 = ftTapio(int(siteType), species,:,:)
+pX1 = ftTapio(int(min(siteType,5.)), species,:,:)
  if(ETSmean > pX1(1,1)) then !if we are in South or Central Finland
   densityU1 = pX1(1,6)
   hNext1 = pX1(1,7)
@@ -1298,7 +1298,7 @@ pX1 = ftTapio(int(siteType), species,:,:)
  endif
  
 ! parameters for tending
-pX2 = tTapio(int(siteType), species,:,:)
+pX2 = tTapio(int(min(siteType,5.)), species,:,:)
  if(ETSmean > pX2(1,1)) then !if we are in South or Central Finland
   densityU2 = pX2(1,6)
   hNext2 = pX2(1,7)
