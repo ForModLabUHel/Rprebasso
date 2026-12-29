@@ -541,7 +541,17 @@ InitMultiSite <- function(nYearsMS,
   ###if P0 is not provided use preles to compute P0
   if(all(is.na(multiP0))){
     multiP0 <- array(NA,dim=c(nSites,maxYears,2))
+    # Sites that give PRELES the same inputs get the same P0: it is run for the
+    # first of them only.
+    spP0 <- vapply(1:nSites, function(ijk)
+      as.numeric(multiInitVar[ijk,1,which.max(multiInitVar[ijk,5,])])[1], 1)
+    inputsP0 <- paste(siteInfo[,2],nYearsMS,spP0,peatType,soilmodel,REWmodel)
+    firstP0 <- match(inputsP0,inputsP0)
     for(ijk in 1:nSites){
+      if(firstP0[ijk]<ijk){
+        multiP0[ijk,,1] <- multiP0[firstP0[ijk],,1]
+        next
+      }
       nYearsX <- nYearsMS[ijk]
       # P0_old <- PRELES(DOY=rep(1:365,nYearsX),PAR=PAR[ijk,1:(365*nYearsX)],
       #              TAir=TAir[ijk,1:(365*nYearsX)],VPD=VPD[ijk,1:(365*nYearsX)],
@@ -551,7 +561,7 @@ InitMultiSite <- function(nYearsMS,
       weathX <- cbind(PAR[siteInfo[ijk,2],1:(365*nYearsX)], TAir[siteInfo[ijk,2],1:(365*nYearsX)],
             VPD[siteInfo[ijk,2],1:(365*nYearsX)],Precip[siteInfo[ijk,2],1:(365*nYearsX)], CO2[siteInfo[ijk,2],1:(365*nYearsX)])
       
-      spx <- multiInitVar[ijk,1,which.max(multiInitVar[ijk,5,])]
+      spx <- spP0[ijk]
       
       P0 <- preles_crobas_r(weathX,
         DOY=rep(1:365,nYearsX),

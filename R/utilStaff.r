@@ -270,7 +270,12 @@ varNames  <- c('siteID','gammaC','sitetype','species','ETS' ,'P0','age', 'DeadWo
     monthsDays <- c(rep(1,31),rep(2,28),rep(3,31),rep(4,30),rep(5,31),rep(6,30),
                     rep(7,31),rep(8,31),rep(9,30),rep(10,31),rep(11,30),rep(12,31))
     TbyYear <- matrix(TAir,365,nYears)
-    Tampl = apply(TbyYear, 2, function(x) max(aggregate(x/2,by=list(monthsDays),FUN=mean)) - min(aggregate(x/2,by=list(monthsDays),FUN=mean))  )
+    # Monthly means of all the years at once: aggregate() was called twice a year.
+    Tmonth <- rowsum(TbyYear/2, monthsDays)/tabulate(monthsDays)
+    # Half the range of the monthly means. Until 2026-12-29 max() and min() were
+    # taken over the whole table of aggregate(), month numbers 1 to 12 included,
+    # and the amplitude came out 2.5 to 4.5 degrees too high in Finland.
+    Tampl = apply(Tmonth, 2, max) - apply(Tmonth, 2, min)
     return(Tampl)
   }
 
